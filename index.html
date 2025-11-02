@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>Luxe - Premium Fashion E-commerce Store</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">LUXE</a>
+        <ul class="nav-center">
+            <li>
+                <a href="#home" class="active">Home</a>
+            </li>
+            <li>
+                <li>
+                    <a href="#shop">Shop</a>
+                    <div class="dropdown">
+                        <a href="#shop" onclick="event.preventDefault(); filterProducts('mens'); scrollToProducts();">Men's Collection</a>
+                        <a href="#shop" onclick="event.preventDefault(); filterProducts('womens'); scrollToProducts();">Women's Collection</a>
+                        <a href="#shop" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">Accessories</a>
+                        <a href="#shop" onclick="event.preventDefault(); filterProducts('footwear'); scrollToProducts();">Footwear</a>
+                        <a href="#shop" onclick="event.preventDefault(); filterProducts('sale'); scrollToProducts();">Sale</a>
+                    </div>
+                </li>
+            </li>
+            <li>
+                <a href="#categories">Categories</a>
+                <div class="dropdown">
+                    <a href="#shop" onclick="event.preventDefault(); filterProducts('mens'); scrollToProducts();">Clothing</a>
+                    <a href="#shop" onclick="event.preventDefault(); filterProducts('footwear'); scrollToProducts();">Shoes</a>
+                    <a href="#shop" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">Bags</a>
+                    <a href="#shop" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">Jewelry</a>
+                    <a href="#shop" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">Watches</a>
+                </div>
+        </li>
+            <li>
+                <a href="#about">About</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+<div class="nav-right">
+
+    <!-- Search -->
+    <button class="icon-btn" title="Search" onclick="alert('Search functionality – connect to your search system')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M21 21l-4.35-4.35M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" 
+                  stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Wishlist -->
+    <button class="icon-btn" title="Wishlist" onclick="alert('Your Wishlist – integrate with your wishlist system')">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M12 21s-6.7-5.43-9.33-8.33A5.33 5.33 0 0 1 12 3a5.33 5.33 0 0 1 9.33 9.67C18.7 15.57 12 21 12 21z" 
+                  stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <!-- Account -->
+    <button class="icon-btn" title="Account" onclick="window.location.href='#account'">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Cart -->
+    <button class="icon-btn" onclick="toggleCart()" title="Shopping Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="9" cy="21" r="1" fill="currentColor"/>
+            <circle cx="20" cy="21" r="1" fill="currentColor"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" 
+                  stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+    </button>
+
+    <!-- Menu -->
+    <button class="icon-btn mobile-menu-btn" title="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M3 12h18M3 6h18M3 18h18" 
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+</div>
+
+    </nav>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart (<span id="cartItemCount">0</span>)</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Start shopping to add items</p>
+            </div>
+        </div>
+        
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="cart-shipping">
+                <span>Shipping:</span>
+                <span id="cartShipping">Free</span>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>r
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Proceeding to checkout - Connect to your payment gateway')">
+                Proceed to Checkout
+            </button>
+            <button class="continue-shopping" onclick="toggleCart()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <span class="notification-icon">✓</span>
+        <span id="notificationText">Item added to cart!</span>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-label">NEW COLLECTION 2025</span>
+            <h1>Premium Fashion For Modern Living</h1>
+            <p>Discover our curated collection of timeless pieces designed for the contemporary lifestyle. Quality meets style in every thread.</p>
+            <div class="hero-buttons">
+                <a href="#shop" class="btn-primary">Shop Collection</a>
+                <a href="#categories" class="btn-secondary">Explore Categories</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-product">
+            </div>
+            <div class="floating-tag tag-1">
+                <div style="font-size: 0.85rem; font-weight: 600;">⭐ 4.9/5</div>
+                <div style="font-size: 0.75rem; color: #999;">1,234 reviews</div>
+            </div>
+            <div class="floating-tag tag-2">
+                <div style="font-size: 0.85rem; font-weight: 600;">🚚 Free Shipping</div>
+                <div style="font-size: 0.75rem; color: #999;">On orders $100+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories reveal" id="categories">
+        <div class="section-header">
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Explore our diverse collection of premium products</p>
+            
+        </div>
+        
+        <div class="category-grid">
+    <!-- Men's Collection -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('mens'); scrollToProducts();">
+        <div class="category-bg cat-1"></div>
+        <div class="category-content">
+            <h3>Men's Collection</h3>
+            <p>150+ Premium Products</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+    
+    <!-- Women's Collection -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('womens'); scrollToProducts();">
+        <div class="category-bg cat-2"></div>
+        <div class="category-content">
+            <h3>Women's Collection</h3>
+            <p>200+ Elegant Designs</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+    
+    <!-- Accessories -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">
+        <div class="category-bg cat-3"></div>
+        <div class="category-content">
+            <h3>Accessories</h3>
+            <p>80+ Stylish Items</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+    
+    <!-- Footwear -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('footwear'); scrollToProducts();">
+        <div class="category-bg cat-4"></div>
+        <div class="category-content">
+            <h3>Footwear</h3>
+            <p>120+ Comfortable Styles</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+    
+    <!-- Jewelry -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('accessories'); scrollToProducts();">
+        <div class="category-bg cat-5"></div>
+        <div class="category-content">
+            <h3>Jewelry</h3>
+            <p>60+ Luxury Pieces</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+    
+    <!-- Sale -->
+    <a href="#shop" class="category-card" onclick="event.preventDefault(); filterProducts('sale'); scrollToProducts();">
+        <div class="category-bg cat-6"></div>
+        <div class="category-content">
+            <h3>Sale</h3>
+            <p>Up to 50% Off</p>
+            <div class="category-arrow">→</div>
+        </div>
+    </a>
+</div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products reveal" id="shop">
+        <div class="section-header">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Handpicked items from our latest collection</p>
+        </div>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+            <button class="filter-btn" onclick="filterProducts('mens')">Men's</button>
+            <button class="filter-btn" onclick="filterProducts('womens')">Women's</button>
+            <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+            <button class="filter-btn" onclick="filterProducts('footwear')">Footwear</button>
+            <button class="filter-btn" onclick="filterProducts('sale')">Sale</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features reveal">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose LUXE?</h2>
+            <p class="section-subtitle">We're committed to providing the best shopping experience</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item reveal-scale">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Shipping</h3>
+                <p>Enjoy free shipping on all orders over $100. Fast and reliable delivery to your doorstep.</p>
+            </div>
+            <div class="feature-item reveal-scale">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Payment</h3>
+                <p>Your payment information is processed securely with 256-bit encryption technology.</p>
+            </div>
+            <div class="feature-item reveal-scale">
+                <div class="feature-icon">↩️</div>
+                <h3>Easy Returns</h3>
+                <p>30-day hassle-free return policy. No questions asked, full refund guaranteed.</p>
+            </div>
+            <div class="feature-item reveal-scale">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated customer service team is always here to help you with any questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials reveal">
+        <div class="section-header">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from real customers</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal-left">
+                
+                <div class="testimonial-avatar">👤</div>
+                <div class="testimonial-text">"Absolutely love the quality! The fabric is premium and the fit is perfect. Will definitely order again."</div>
+                <div class="testimonial-author">Sarah Johnson</div>
+                <div class="testimonial-role">Verified Customer</div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="testimonial-card reveal">
+               
+                <div class="testimonial-avatar">👤</div>
+                <div class="testimonial-text">"Fast shipping and excellent customer service. The products exceeded my expectations in every way!"</div>
+                <div class="testimonial-author">Michael Chen</div>
+                <div class="testimonial-role">Verified Customer</div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+            </div>
+            <div class="testimonial-card reveal-right">
+               
+                <div class="testimonial-avatar">👤</div>
+                <div class="testimonial-text">"Best online shopping experience ever! The website is easy to navigate and products are exactly as described."</div>
+                <div class="testimonial-author">Emma Davis </div>
+                <div class="testimonial-role">Verified Customer </div>
+                <div class="stars">⭐⭐⭐⭐⭐ </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter reveal">
+        <h2>Join Our Newsletter</h2>
+        <p>Subscribe to get special offers, exclusive deals, and first access to new collections</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); subscribeNewsletter();">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required id="newsletterEmail">
+            <button type="submit" class="newsletter-btn">Subscribe Now</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LUXE</h3>
+                <p>Premium fashion for the modern lifestyle. Quality, style, and sustainability in every piece we create.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" class="social-btn" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" class="social-btn" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com" class="social-btn" title="Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://pinterest.com" class="social-btn" title="Pinterest" target="_blank"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#mens">Men's Collection</a></li>
+                    <li><a href="#womens">Women's Collection</a></li>
+                    <li><a href="#accessories">Accessories</a></li>
+                    <li><a href="#footwear">Footwear</a></li>
+                    <li><a href="#jewelry">Jewelry</a></li>
+                    <li><a href="#sale">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#shipping">Shipping Info</a></li>
+                    <li><a href="#returns">Returns & Exchanges</a></li>
+                    <li><a href="#size-guide">Size Guide</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#track-order">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#sustainability">Sustainability</a></li>
+                    <li><a href="#press">Press</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#stores">Store Locator</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: hello@luxestore.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Address: 123 Fashion Ave, New York, NY 10001</p>
+                <h3 style="margin-top: 1.5rem;">We Accept</h3>
+                <div class="payment-methods">
+                    <span class="payment-icon" title="Visa">
+                        <svg viewBox="0 0 48 32" width="48" height="32" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="32" rx="4" fill="#1A1F71"/>
+                            <path d="M19.5 10.5h-3l-3 11h3l3-11zm8.5 0h-2.8l-3.2 11h2.8l.5-1.8h3.2l.3 1.8h3.2l-2.8-11zm-1.5 7l1-3.8.6 3.8h-1.6zm-8.5-7l-2.8 7.5-.3-1.5-1-5.2c-.2-.8-.8-1-1.5-1h-5l-.1.3c1 .2 2.1.5 3 1 .6.3.8.6.9 1.2l2 7.7h3.2l4.8-11h-3.2z" fill="white"/>
+                        </svg>
+                    </span>
+                    <span class="payment-icon" title="Mastercard">
+                        <svg viewBox="0 0 48 32" width="48" height="32" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="32" rx="4" fill="#EB001B"/>
+                            <circle cx="18" cy="16" r="9" fill="#FF5F00"/>
+                            <circle cx="30" cy="16" r="9" fill="#F79E1B"/>
+                            <path d="M24 9.5c-1.8 1.5-3 3.8-3 6.5s1.2 5 3 6.5c1.8-1.5 3-3.8 3-6.5s-1.2-5-3-6.5z" fill="#FF5F00"/>
+                        </svg>
+                    </span>
+                    <span class="payment-icon" title="PayPal">
+                        <svg viewBox="0 0 48 32" width="48" height="32" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="32" rx="4" fill="#003087"/>
+                            <path d="M20 9c2.8 0 4.7 1.4 4.9 3.7.3 3-2 4.3-4.9 4.3h-1.5l-1 6h-2.5l3-14h2zm8 0c2.8 0 4.7 1.4 4.9 3.7.3 3-2 4.3-4.9 4.3h-1.5l-1 6h-2.5l3-14h2z" fill="#009CDE"/>
+                            <path d="M19.5 11h-1.3l-.7 4h1.3c1.4 0 2.2-.7 2.1-2 0-.8-.6-2-1.4-2zm8 0h-1.3l-.7 4h1.3c1.4 0 2.2-.7 2.1-2 0-.8-.6-2-1.4-2z" fill="white"/>
+                        </svg>
+                    </span>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LUXE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#cookies">Cookie Policy</a>
+                <a href="#sitemap">Sitemap</a>
+            </div>
+        </div>
+    </footer>
